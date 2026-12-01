@@ -11,17 +11,17 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class motorSub extends SubsystemBase {
-  TalonFX motor;
+  TalonFX motor; //! STEP 1 => make motor above constructor => TalonFX is the motor type (similar to how you use integers or strings for variables, we use TalonFX for motors)
   /** Creates a new motorSub. */
   public motorSub() {
-    motor = new TalonFX(5, "Drivetrain");
+   motor = new TalonFX(5, "Drivetrain"); //! STEP 2 => add value to motor w 2 parameters: deviceId and a canBUs (memorize canBus, ignore deviceID rn)
   }
 
-  public Command setSpeed(double speed) {
-    return Commands.runOnce(() -> motor.set(speed), this);
+  public Command setSpeed(double speed) { //! STEP 3 => create method with Command data type with param. of speed
+    return Commands.runOnce(() -> motor.set(speed), this); //! STEP 4 => memorize syntax => Afterwards, go to RobotContainer
   }
   @Override
   public void periodic() {
-    // This method will be called once per scheduler run
+    // This method will be called once per scheduler run [IGNORE IF LEARNING MOTOR]
   }
 }
